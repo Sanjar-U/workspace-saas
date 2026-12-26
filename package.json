@@ -1,0 +1,23 @@
+{
+  "name": "workspace-saas",
+  "private": true,
+  "version": "0.3.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run db:build && concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace apps/api run dev",
+    "dev:web": "npm --workspace apps/web run dev",
+    "build": "npm run db:build && npm run build --workspace apps/api && npm run build --workspace apps/web",
+    "db:generate": "npm --workspace packages/database run generate",
+    "db:migrate": "npm --workspace packages/database run push",
+    "db:push": "npm --workspace packages/database run push",
+    "db:build": "npm --workspace packages/database run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
